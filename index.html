@@ -73,9 +73,12 @@ h2 {
 position: fixed;
 inset: 0;
 width: 100%;
-height: 100vh;
+height: 100%;
 height: 100dvh;
+min-height: 100%;
 box-sizing: border-box;
+overscroll-behavior: contain;
+touch-action: manipulation;
 overflow: hidden;
   margin: 0 !important;
   padding: 40px 25px !important;
@@ -237,10 +240,17 @@ content: "♡ Tap to begin with Lucky & Sunshine ♡";
   color: #b49a7e;
   text-decoration: underline;
 }
-  /* Lock scrolling only while entrance is visible */
-html:has(#enterMusicButton:not([style*="display: none"])),
-body:has(#enterMusicButton:not([style*="display: none"])) {
-    overflow: hidden;
+/* Lock scrolling until the guest enters */
+html:not(.wedding-entered),
+body:not(.wedding-entered) {
+  overflow: hidden;
+}
+
+/* Restore scrolling after entering */
+html.wedding-entered,
+body.wedding-entered {
+  overflow-x: hidden;
+  overflow-y: auto;
 }
   
 /* Romantic handwritten chapter headings */
@@ -1301,14 +1311,25 @@ Forever and Always ♡
 
 
 enterButton.addEventListener('click', function () {
-  enterButton.style.setProperty('display', 'none', 'important');
+
+  // Unlock the website
+  document.documentElement.classList.add('wedding-entered');
+  document.body.classList.add('wedding-entered');
+
+  // Remove the entrance screen and sunflower
+  enterButton.remove();
   document.getElementById('entranceSunflower')?.remove();
-document.getElementById('home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Return to the top of the wedding homepage
+  window.scrollTo(0, 0);
+
+  // Play the wedding music
   if (weddingMusic) {
     weddingMusic.play().catch(function () {
       console.log('Music playback unavailable');
     });
   }
+
 });
 
 </script>
