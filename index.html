@@ -845,6 +845,63 @@ body.wedding-entered {
 <!-- END OUR LOVE STORY -->
 
 
+<!-- LOVE STORY TYPOGRAPHY FIX -->
+<style>
+
+/* Balanced paragraphs across all four chapters */
+#our-story .story-text {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: clamp(14px, 3.5vw, 16px) !important;
+  line-height: 1.85 !important;
+  color: #6c5c50 !important;
+
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 22px auto 32px !important;
+  padding: 0 12px !important;
+
+  text-align: center !important;
+  text-wrap: balance;
+}
+
+/* Make individual paragraphs neat */
+#our-story .story-text p {
+  max-width: 100%;
+  margin: 0 auto 22px !important;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Highlight YL's first-date thoughts */
+#our-story .story-highlight {
+  color: #a77e5c !important;
+  font-style: italic;
+}
+
+/* Elegant final chapter ending */
+#our-story .story-ending {
+  font-family: 'Cormorant Garamond',
+    Georgia, serif !important;
+  font-size: clamp(20px, 5vw, 25px) !important;
+  line-height: 1.5 !important;
+  color: #a77e5c !important;
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Optimised for mobile */
+@media (max-width: 600px) {
+  #our-story .story-text {
+    max-width: 350px !important;
+    font-size: 14px !important;
+    padding: 0 8px !important;
+  }
+}
+
+</style>
+<!-- END LOVE STORY TYPOGRAPHY FIX -->
+
 
 <!-- OUR LOVE THROUGH THE LENS -->
 <section id="gallery" style="
