@@ -513,6 +513,7 @@ body.wedding-entered {
 <!-- END NAVIGATION MENU -->
  
 
+
 <!-- OUR LOVE STORY -->
 <section id="our-story" style="
   background:#f8f4ed;
@@ -526,11 +527,12 @@ body.wedding-entered {
 
 #our-story .story-heading {
   font-family:'Cormorant Garamond',Georgia,serif;
-  font-size:42px;
+  font-size:clamp(28px,7vw,42px);
   font-style:italic;
   font-weight:500;
-  line-height:1.1;
-  margin:15px 0;
+  line-height:1.2;
+  margin:15px auto;
+  max-width:560px;
 }
 
 #our-story .story-small {
@@ -543,10 +545,10 @@ body.wedding-entered {
 
 #our-story .story-text {
   font-family:'DM Sans',sans-serif;
-  font-size:14px;
+  font-size:clamp(14px,3.8vw,16px);
   line-height:1.9;
-  max-width:330px;
-  margin:15px auto 25px;
+  max-width:500px;
+  margin:20px auto 30px;
   color:#6c5c50;
 }
 
@@ -557,90 +559,74 @@ body.wedding-entered {
 
 #our-story .photo-slot {
   width:100%;
-  aspect-ratio:4/3;
   background:#eae0d4;
   border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#927d68;
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
+  overflow:hidden;
 }
-  
+
 #our-story .story-photo {
-  display: block;
-  width: 100%;
-  max-width: 500px;
-  height: auto;
-  margin: 24px auto 0;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(80,65,50,0.10);
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(80,65,50,0.10);
 }
 
-/* Wedding Day timeline */
+#our-story .chapter-intro {
+  text-align:center;
+  margin:45px auto 30px;
+}
 
-.timeline-icon {
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:#efe4d7;
+#our-story .chapter-script {
+  font-family:"Brush Script MT","Segoe Script",cursive;
+  font-size:clamp(38px,9vw,60px);
+  font-style:italic;
+  font-weight:400;
+  color:#c58b59;
+  line-height:1.3;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:22px;
-  flex-shrink:0;
+  gap:12px;
 }
 
-.timeline-line {
-  width:1px;
-  background:#d7bba4;
-  flex:1;
-  min-height:25px;
-  margin-top:7px;
+#our-story .chapter-script::before,
+#our-story .chapter-script::after {
+  content:"";
+  width:35px;
+  height:1px;
+  background:#c58b59;
+  opacity:0.65;
 }
 
-.timeline-event {
-  text-align:left;
-  padding-bottom:28px;
-}
-
-.timeline-time {
-  color:#a77e5c;
-  font-family:Arial,sans-serif;
+#our-story .chapter-date {
+  font-family:Georgia,serif;
   font-size:12px;
-  font-weight:600;
-  letter-spacing:1px;
-}
-
-.timeline-event h3 {
-  font-size:clamp(20px,5vw,24px);
-  font-style:italic;
-  font-weight:normal;
-  margin:8px 0;
-}
-
-.timeline-event p {
-  font-family:Arial,sans-serif;
-  font-size:13px;
-  line-height:1.6;
-  color:#867366;
-  margin:0 0 8px;
-}
-
-.timeline-event small {
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  color:#a77e5c;
-}
-
-.timeline-reminder {
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  font-weight:600;
-  color:#a77e5c;
+  letter-spacing:4px;
+  color:#806b5d;
   margin-top:12px;
+}
+
+#our-story .story-text p {
+  margin:0 0 16px;
+}
+
+#our-story .story-text p:last-child {
+  margin-bottom:0;
+}
+
+#our-story .story-highlight {
+  color:#a77e5c;
+  font-style:italic;
+}
+
+#our-story .story-ending {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(20px,5vw,25px);
+  font-style:italic;
+  color:#a77e5c;
   line-height:1.5;
+  margin:25px auto;
 }
 
 </style>
@@ -648,135 +634,216 @@ body.wedding-entered {
 <p class="story-small">THE STORY OF US</p>
 
 <!-- Nicholas & Yen Ling portraits -->
-<div style="display:flex; gap:12px; justify-content:center; max-width:600px; margin:35px auto 18px;">
+<div style="
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  max-width:600px;
+  margin:35px auto 18px;
+">
 
   <img src="nicholas.PNG"
        alt="Nicholas"
-       style="width:48%; aspect-ratio:3/4; object-fit:cover; border-radius:15px;">
+       style="
+         width:48%;
+         aspect-ratio:3/4;
+         object-fit:cover;
+         border-radius:15px;
+       ">
 
   <img src="yenling.PNG"
        alt="Yen Ling"
-       style="width:48%; aspect-ratio:3/4; object-fit:cover; border-radius:15px;">
+       style="
+         width:48%;
+         aspect-ratio:3/4;
+         object-fit:cover;
+         border-radius:15px;
+       ">
 
 </div>
 
-<!-- Lucky & Sunshine -->
-<p style="text-align:center; font-size:20px; margin:15px 0 45px; color:#b49a7e;">
+<p style="
+  text-align:center;
+  font-size:20px;
+  margin:15px 0 45px;
+  color:#b49a7e;
+">
   🍀 ☀️
 </p>
 
+
+<!-- CHAPTER ONE -->
 <div class="chapter">
 
-<div class="chapter-intro">
-  <div class="chapter-script">Chapter One</div>
-  <div class="chapter-date">17 NOV 2024</div>
-</div>
+  <div class="chapter-intro">
+    <div class="chapter-script">Chapter One</div>
+    <div class="chapter-date">17 NOV 2024</div>
+  </div>
 
-  <h2 class="story-heading">The Unexpected First Date</h2>
-  <p class="story-text">
-    One picnic. One language barrier.
-    And a girl who was quite sure
-    there wouldn't be a second date.
-  </p>
-  <div class="photo-slot">
- 
-<img src="story1.jpg.PNG"
-     alt="Our first picnic at Marina Barrage"
-     class="story-photo">
+  <h2 class="story-heading">The First Date</h2>
+
+  <div class="story-text">
+
+    <p>
+      One picnic, two almost-strangers,
+      and a potential language barrier.
+    </p>
+
+    <p class="story-highlight">
+      YL thought, "Hmm... probably no second date?"
+    </p>
+
+    <p>
+      But Nic's thoughtful little gestures,
+      a chilled sparkling drink,
+      and conversations beneath the stars
+      kept them talking late into the night.
+    </p>
+
+    <p>
+      Little did she know, this was the beginning
+      of their favourite love story. ♡
+    </p>
 
   </div>
-</div>
-
-<div class="chapter">
-  
-<div class="chapter-intro">
-  <div class="chapter-script">Chapter Two</div>
-  <div class="chapter-date">8 DEC 2024</div>
-</div>
-
-  <h2 class="story-heading">A Bear & His Koala</h2>
-  
-<p class="story-text">
-  He became her warmest hug.
-  She became the koala who never wanted to let go.
-  <br><br>
-  He's her loyal, gentle bear.
-  She's his sunshine, bringing laughter,
-  warmth and a little mischief into his world.
-  <br><br>
-  Two different souls, one little world to call their own.
-</p>
 
   <div class="photo-slot">
-<!-- Chapter 2: The Day We Became Us -->
-<img src="story2.jpg.PNG"
-     alt="The day we became a couple"
-     class="story-photo">
+    <img src="story1.jpg.PNG"
+         alt="Our first picnic at Marina Barrage"
+         class="story-photo">
   </div>
+
 </div>
 
+
+<!-- CHAPTER TWO -->
 <div class="chapter">
 
-<div class="chapter-intro">
-  <div class="chapter-script">Chapter Three</div>
-  <div class="chapter-date">28 APR 2026</div>
-</div>
+  <div class="chapter-intro">
+    <div class="chapter-script">Chapter Two</div>
+    <div class="chapter-date">8 DEC 2024</div>
+  </div>
 
-  <h2 class="story-heading">Written in the Stars</h2>
-  
-<p class="story-text">
-  He planned the perfect night beneath
-  the Okinawa stars, with a little help
-  from a photographer who barely spoke English.
-  <br><br>
-  But keeping a secret from Sunshine?
-  That was the real challenge.
-  One little ring-size experiment
-  had already given him away.
-  <br><br>
-  Still, beneath a sky full of stars,
-  she said yes to forever. ♡
-</p>
+  <h2 class="story-heading">
+    Big Hand, Small Hand,<br>
+    Forever and Always
+  </h2>
+
+  <div class="story-text">
+
+    <p>
+      One heartfelt confession, one little card,
+      and two hands finding their way
+      into each other's.
+    </p>
+
+    <p>
+      He became her Lucky,
+      and she became his Sunshine.
+    </p>
+
+    <p>
+      And just like that, their forever began
+      — hand in hand. ♡
+    </p>
+
+  </div>
 
   <div class="photo-slot">
-<!-- Chapter 3: Written in the Stars -->
-<img src="story3.jpg.PNG"
-     alt="Our Okinawa proposal under the stars"
-     class="story-photo">
+    <img src="story2.jpg.PNG"
+         alt="The day we became a couple"
+         class="story-photo">
   </div>
+
 </div>
 
+
+<!-- CHAPTER THREE -->
 <div class="chapter">
 
-<div class="chapter-intro">
-  <div class="chapter-script">Chapter Four</div>
-  <div class="chapter-date">14 MAR 2027</div>
-</div>
-
-  <h2 class="story-heading">Our Forever Begins</h2>
-<p class="story-text">
-  From an unexpected first date
-  to a lifetime of choosing each other,
-  every little moment has led us here.
-  <br><br>
-  And now, our favourite chapter
-  is about to begin —
-  with all of you by our side. ♡
-</p>
-  <div class="photo-slot">
-<!-- Chapter 4: Our Forever Begins -->
-<img src="story4.jpg.PNG"
-     alt="Our pre-wedding photoshoot"
-     class="story-photo">
+  <div class="chapter-intro">
+    <div class="chapter-script">Chapter Three</div>
+    <div class="chapter-date">28 APR 2026</div>
   </div>
+
+  <h2 class="story-heading">
+    Written in the Stars
+  </h2>
+
+  <div class="story-text">
+
+    <p>
+      He planned the perfect night beneath
+      the Okinawa stars, with a little help
+      from a photographer who barely spoke English.
+    </p>
+
+    <p>
+      But keeping a secret from Sunshine?
+      That was the real challenge.
+      One little ring-size experiment
+      had already given him away.
+    </p>
+
+    <p>
+      Still, beneath a sky full of stars,
+      she said yes to forever. ♡
+    </p>
+
+  </div>
+
+  <div class="photo-slot">
+    <img src="story3.jpg.PNG"
+         alt="Our Okinawa proposal under the stars"
+         class="story-photo">
+  </div>
+
 </div>
 
-<h2 class="story-heading" style="margin-bottom:0;">
-Forever and Always ♡
-</h2>
+
+<!-- CHAPTER FOUR -->
+<div class="chapter">
+
+  <div class="chapter-intro">
+    <div class="chapter-script">Chapter Four</div>
+    <div class="chapter-date">14 MAR 2027</div>
+  </div>
+
+  <h2 class="story-heading">
+    Our Forever Begins
+  </h2>
+
+  <div class="story-text">
+
+    <p>
+      From two unexpected paths crossing
+      to a lifetime of choosing each other,
+      every little moment has led us here.
+    </p>
+
+    <p>
+      And now, our favourite chapter begins
+      — with all of you by our side.
+    </p>
+
+    <p class="story-ending">
+      Big hand, small hand.<br>
+      Forever and always. ♡
+    </p>
+
+  </div>
+
+  <div class="photo-slot">
+    <img src="story4.jpg.PNG"
+         alt="Our pre-wedding photoshoot"
+         class="story-photo">
+  </div>
+
+</div>
 
 </section>
 <!-- END OUR LOVE STORY -->
+
 
 
 <!-- OUR LOVE THROUGH THE LENS -->
