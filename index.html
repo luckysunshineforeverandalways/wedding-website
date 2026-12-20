@@ -1689,10 +1689,25 @@ updateReminder();
     );
 
 
-    child.addEventListener('change', function () {
-      kidsLabel.style.display = child.checked ? 'block' : 'none';
-      if (!child.checked) kidsMeal.checked = false;
-    });
+    
+child.addEventListener('change', function () {
+  const isChild = child.checked;
+
+  // Automatically assign Kids Meal to guests under 12.
+  kidsMeal.checked = isChild;
+
+  // Hide the separate children's meal checkbox.
+  kidsLabel.style.display = 'none';
+
+  // Hide adult meal choices for children.
+  meal.style.display = isChild ? 'none' : 'block';
+
+  // Restore the default adult meal when unticked.
+  if (!isChild) {
+    meal.value = 'Chinese';
+  }
+});
+
 
     card.append(heading, name, meal, childLabel, kidsLabel);
     guestList.appendChild(card);
