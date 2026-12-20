@@ -1282,10 +1282,11 @@ body.wedding-entered {
     ♡ Can I bring a plus-one?
   </summary>
   <p>
-    Based on the initial RSVPs, we've carefully arranged
-    seating for our guests. If you'd like to add someone,
-    please reach out to Yen Ling or Nic, and we'll be
-    happy to check the arrangements.
+    As seating arrangements have been carefully planned 
+    we kindly ask that you attend 
+    with only the guests indicated in your RSVP. 
+    If you wish to make any changes,
+    please reach out to Yen Ling or Nic.
   </p>
 </details>
 
@@ -1394,14 +1395,20 @@ body.wedding-entered {
   Guest Details
 </h3>
 
+
 <p style="
-  font-size:13px;
+  font-family:Georgia,serif;
+  font-size:15px;
   font-style:italic;
-  color:#9b826b;
-  line-height:1.7;
-  margin:8px 0 25px;
+  color:#806f60;
+  line-height:1.9;
+  margin:12px 0 28px;
 ">
-  Kindly indicate each guest's full name. ♡
+  Kindly provide the full name of each guest. ♡<br>
+  These names will be used for guest registration
+  and seating arrangements on our special day.
+
+  Please also indicate your meal preference.♡♡<br>
 </p>
 
 <div id="guestList"></div>
@@ -1647,7 +1654,7 @@ updateReminder();
     meal.style.cssText = fieldStyle;
 
     [
-      ['Standard', 'Standard meal'],
+      ['Chinese', 'Chinese'],
       ['Vegetarian', 'Vegetarian'],
       ['Halal', 'Halal']
     ].forEach(function (item) {
@@ -1662,15 +1669,23 @@ updateReminder();
     const child = document.createElement('input');
     child.type = 'checkbox';
     child.className = 'guest-child';
-    childLabel.append(child, ' Child under 12');
+    childLabel.append(
+    child,
+    ' Please tick if this guest is under 12 years old.'
+    );
+
 
     const kidsLabel = document.createElement('label');
     kidsLabel.style.cssText =
       'display:none;margin:10px 0;color:#7e6c5b;';
     const kidsMeal = document.createElement('input');
     kidsMeal.type = 'checkbox';
-    kidsMeal.className = 'guest-kids-meal';
-    kidsLabel.append(kidsMeal, " Children's meal required");
+    kidsMeal.className = 'guest-kids-meal';   
+    kidsLabel.append(
+    kidsMeal,
+    " Request a children's meal for this guest"
+    );
+
 
     child.addEventListener('change', function () {
       kidsLabel.style.display = child.checked ? 'block' : 'none';
